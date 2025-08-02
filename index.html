@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mise</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f0f0f0;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    #mise {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    #reset-button {
+      font-size: 18px;
+      padding: 8px 20px;
+      margin-bottom: 30px;
+      background-color: #888;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .button-row {
+      margin-bottom: 40px;
+    }
+
+    .bet-button {
+      font-size: 24px;
+      padding: 10px 20px;
+      margin: 0 10px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .blue { background-color: #3498db; }
+    .black { background-color: #2c3e50; }
+    .red { background-color: #e74c3c; }
+    .green { background-color: #2ecc71; }
+
+    .bank-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="number"] {
+      width: 100px;
+      padding: 5px;
+      font-size: 18px;
+    }
+
+    .control-button {
+      font-size: 24px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mise</h1>
+  <div id="mise">0</div>
+  <button id="reset-button">Remettre à zéro</button>
+
+  <div class="button-row">
+    <button class="bet-button blue" data-value="25">25</button>
+    <button class="bet-button black" data-value="50">50</button>
+    <button class="bet-button red" data-value="100">100</button>
+    <button class="bet-button green" data-value="500">500</button>
+  </div>
+
+  <div class="bank-row">
+    <span>Banque:</span>
+    <span id="banque">0</span>
+  </div>
+
+  <div class="control-row">
+    <input type="number" id="amountInput" min="0" placeholder="Montant">
+    <button class="control-button" onclick="updateBanque('+')">+</button>
+    <button class="control-button" onclick="updateBanque('-')">-</button>
+  </div>
+
+  <script>
+    const miseEl = document.getElementById('mise');
+    const banqueEl = document.getElementById('banque');
+    const amountInput = document.getElementById('amountInput');
+    const resetBtn = document.getElementById('reset-button');
+
+    let mise = 0;
+    let banque = 0;
+
+    document.querySelectorAll('.bet-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const value = parseInt(btn.dataset.value);
+
+        // Vérifie que la banque a assez d'argent
+        if (banque >= value) {
+          mise += value;
+          banque -= value;
+          miseEl.textContent = mise;
+          banqueEl.textContent = banque;
+        } else {
+          alert("Fonds insuffisants dans la banque !");
+        }
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      mise = 0;
+      miseEl.textContent = mise;
+    });
+
+    function updateBanque(operation) {
+      const value = parseInt(amountInput.value);
+      if (!isNaN(value)) {
+        if (operation === '+') {
+          banque += value;
+        } else if (operation === '-') {
+          banque -= value;
+        }
+        banqueEl.textContent = banque;
+        amountInput.value = '';
+      }
+    }
+  </script>
+
+</body>
+</html>
